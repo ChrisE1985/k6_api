@@ -1,0 +1,382 @@
+{
+    "optionsPerScenario": [
+        {
+            "name": "ProcessAverageSingle",
+            "mpids": ["ETCLR"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<2000", "p(90)<4000"]
+            },
+            "params": {
+                "executor": "constant-arrival-rate",
+                "duration": "1h",
+                "minVus": 10,
+                "maxVus": 100,
+                "targetRequests": 30000
+            }
+        },
+        {
+            "name": "ProcessPeakSingle",
+            "mpids": ["TST1R"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<5000", "p(90)<8000"]
+            },
+            "params": {
+                "executor": "constant-arrival-rate",
+                "duration": "1h",
+                "minVus": 100,
+                "maxVus": 250,
+                "targetRequests": 100000,
+                "startRate": 47,
+                "timeUnit": "1s",
+                "stages": [{ "target": 47, "duration": "1h" }]
+            }
+        },
+        {
+            "name": "ProcessAverageMulti",
+            "mpids": ["TST1R","TST2R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<2000", "p(90)<4000"]
+            },
+            "params": {
+                "executor": "ramping-arrival-rate",
+                "duration": "1h",
+                "minVus": 5,
+                "maxVus": 20,
+                "targetRequests": 360000,
+                "startRate": 17,
+                "timeUnit": "1s",
+                "stages": [{ "target": 17, "duration": "15m" },{ "target": 18, "duration": "5m" },{ "target": 18, "duration": "40m" }]
+            }
+        },
+        {
+            "name": "ProcessPeakMulti",
+            "mpids": ["TST1R","TST2R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<5000", "p(90)<8000"]
+            },
+            "params": {
+                "executor": "ramping-arrival-rate",
+                "duration": "1h",
+                "minVus": 5,
+                "maxVus": 15,
+                "targetRequests": 1080000,
+                "startRate": 47,
+                "timeUnit": "1s",
+                "stages": [{ "target": 47, "duration": "15m" },{ "target": 60, "duration": "5m" },{ "target": 60, "duration": "40m" }]
+            }
+        },
+        {
+            "name": "SubmitAverageSingle",
+            "mpids": ["TST3P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<2000", "p(90)<4000"]
+            },
+            "params": {
+                "executor": "constant-arrival-rate",
+                "duration": "1h",
+                "minVus": 10,
+                "maxVus": 100,
+                "targetRequests": 60000
+            }
+        },
+        {
+            "name": "SubmitPeakSingle",
+            "mpids": ["TST3P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<5000", "p(90)<8000"]
+            },
+            "params": {
+                "executor": "constant-arrival-rate",
+                "duration": "30m",
+                "minVus": 100,
+                "maxVus": 500,
+                "targetRequests": 10000
+            }
+        },
+        {
+            "name": "SubmitAverageMulti",
+            "mpids": ["TST1R","TST2R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<2000", "p(90)<4000"]
+            },
+            "params": {
+                "executor": "ramping-arrival-rate",
+                "duration": "1h",
+                "minVus": 5,
+                "maxVus": 20,
+                "targetRequests": 360000,
+                "startRate": 17,
+                "timeUnit": "1s",
+                "stages": [{ "target": 17, "duration": "15m" },{ "target": 18, "duration": "5m" },{ "target": 18, "duration": "40m" }]
+            }
+        },
+        {
+            "name": "SubmitPeakMulti",
+            "mpids": ["TST1R","TST2R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<5000", "p(90)<8000"]
+            },
+            "params": {
+                "executor": "ramping-arrival-rate",
+                "duration": "1h",
+                "minVus": 5,
+                "maxVus": 20,
+                "targetRequests": 1080000,
+                "startRate": 47,
+                "timeUnit": "1s",
+                "stages": [{ "target": 47, "duration": "15m" },{ "target": 60, "duration": "5m" },{ "target": 60, "duration": "40m" }]
+            }
+        },
+        {
+            "name": "SubmitStatusAverageSingle",
+            "mpids": ["TST1R"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<2000", "p(90)<4000"]
+            },
+            "params": {
+                "executor": "constant-arrival-rate",
+                "duration": "1h",
+                "minVus": 1,
+                "maxVus": 20,
+                "targetRequests": 3000
+            }
+        },
+        {
+            "name": "SubmitStatusPeakSingle",
+            "mpids": ["TST1R"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<5000", "p(90)<8000"]
+            },
+            "params": {
+                "executor": "constant-arrival-rate",
+                "duration": "1h",
+                "minVus": 1,
+                "maxVus": 50,
+                "targetRequests": 17500
+            }
+        },
+        {
+            "name": "SubmitStatusAverageMulti",
+            "mpids": ["TST1R","TST2R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<2000", "p(90)<4000"]
+            },
+            "params": {
+                "duration": "1h",
+                "minVus": 1,
+                "maxVus": 50,
+                "targetRequests": 15000
+            }
+        },
+        {
+            "name": "SubmitStatusPeakMulti",
+            "mpids": ["TST1R","TST2R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<5000", "p(90)<8000"]
+            },
+            "params": {
+                "duration": "1h",
+                "minVus": 10,
+                "maxVus": 100,
+                "targetRequests": 70000
+            }
+        },
+        {
+            "name": "PullSingle",
+            "mpids": ["TST1R_IDNO", "TST1R_LOCUS"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<7000", "p(90)<10000"]
+            },
+            "params": {
+                "duration": "65m",
+                "minVus": 1,
+                "maxVus": 1,
+                "targetRequests": 10000
+            }
+        },
+        {
+            "name": "PullMulti",
+            "mpids": ["TST1R_IDNO", "TST1R_LOCUS","TST2R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<7000", "p(90)<10000"]
+            },
+            "params": {
+                "duration": "65m",
+                "minVus": 1,
+                "maxVus": 1,
+                "targetRequests": 10000
+            }
+        },
+        {
+            "name": "PullStatusSingle",
+            "mpids": ["TST3P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<7000", "p(90)<10000"]
+            },
+            "params": {
+                "duration": "65m",
+                "minVus": 1,
+                "maxVus": 1,
+                "targetRequests": 10000
+            }
+        },
+        {
+            "name": "PullStatusMulti",
+            "mpids": ["TST1R_IDNO", "TST1R_LOCUS","TST2R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<7000", "p(90)<10000"]
+            },
+            "params": {
+                "duration": "60m",
+                "minVus": 1,
+                "maxVus": 1,
+                "targetRequests": 10000
+            }
+        },
+        {
+            "name": "Isd",
+            "mpids": ["TST1R","TST3P","TST4P","TST5P","TST6P"],
+            "thresholds": {
+                "http_req_failed": ["rate<0.01"],
+                "http_req_duration": ["avg<2000", "p(90)<4000"]
+            },
+            "params": {
+                "executor": "shared-iterations",
+                "duration": "10s",
+                "minVus": 1,
+                "maxVus": 1,
+                "targetRequests": 1,
+                "startRate": 17,
+                "timeUnit": "1s",
+                "stages": [{ "target": 17, "duration": "15m" },{ "target": 18, "duration": "5m" },{ "target": 18, "duration": "40m" }]
+            }
+        }
+    ],
+    "allIFs": ["IF-001","IF-002","IF-003","IF-004","IF-005","IF-006","IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-036","IF-037","IF-038","IF-039","IF-040","IF-041","IF-043","IF-044","IF-045","IF-050"],
+    "mpidDetails": [
+        {
+            "name": "TST1R",
+            "include": true,
+            "includedIfTypes": ["IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-036","IF-037","IF-038","IF-039","IF-040","IF-041","IF-043","IF-044","IF-047","IF-045","IF-050"],
+            "apiKeys": ["3162a597-d331-451c-b612-7c04867eb280"],
+            "routeGroups": ["tst1r-pull-rg1", "tst1r-pull-rg2", "tst1r-pull-rg3"],
+            "topics": ["sbt-7a5db2d8-0a55-460d-b6d2-80c5023fae1d-v-pit", "sbt-d3a9562a-2566-414d-9185-70c9a1308850-v-pit"],
+            "mpanPrefix": 12,
+            "updateMPAN": true,
+            "defaultMPAN": "1200013545672",
+            "noOfEvents": 1000
+        },
+        {
+            "name": "TST1R_IDNO",
+            "include": true,
+            "includedIfTypes": ["IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-036","IF-037","IF-038","IF-039","IF-040","IF-041","IF-043","IF-050"],
+            "apiKeys": ["3162a597-d331-451c-b612-7c04867eb280"],
+            "routeGroups": ["tst1r-pull-rg1", "tst1r-pull-rg2", "tst1r-pull-rg3"],
+            "topics": ["sbt-7a5db2d8-0a55-460d-b6d2-80c5023fae1d-v-pit", "sbt-d3a9562a-2566-414d-9185-70c9a1308850-v-pit"],
+            "mpanPrefix": 12,
+            "updateMPAN": true,
+            "defaultMPAN": "1200013545672",
+            "noOfEvents": 1000
+        },
+        {
+            "name": "TST1R_LOCUS",
+            "include": true,
+            "includedIfTypes": ["IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-036","IF-037","IF-038","IF-039","IF-040","IF-041","IF-043","IF-050"],
+            "apiKeys": ["977ae18f-1e6c-4713-be0f-1dca51097f6e"],
+            "routeGroups": ["tst1r-pull-rg1", "tst1r-pull-rg2", "tst1r-pull-rg3"],
+            "topics": ["sbt-d3a9562a-2566-414d-9185-70c9a1308850-v-pit"],
+            "mpanPrefix": 12,
+            "updateMPAN": true,
+            "defaultMPAN": "1200013545672",
+            "noOfEvents": 1000
+        },
+        {
+            "name": "TST2R",
+            "include": true,
+            "includedIfTypes": ["IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-037","IF-038","IF-039","IF-040","IF-041","IF-043","IF-044","IF-045","IF-050"],
+            "apiKeys": ["184b5edf-c50f-4876-abc8-e28ddfb32f24"],
+            "routeGroups": ["tst2r-pull-rg"],
+            "topics": ["sbt-5202c6f9-3125-4db3-a679-d5873618762c-v-pit"],
+            "mpanPrefix": 13,
+            "updateMPAN": true,
+            "defaultMPAN": "1301302745313",
+            "noOfEvents": 1000
+        },
+        {
+            "name": "TST3P",
+            "include": true,
+            "includedIfTypes": ["IF-001","IF-002","IF-003","IF-004","IF-005","IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-037","IF-038","IF-039","IF-040","IF-043","IF-044","IF-045","IF-047","IF-050"],
+            "apiKeys": ["b3f514b3-1197-419c-9b5a-d6b531834e1b"],
+            "routeGroups": ["tst3p-pull-regs"],
+            "topics": ["sbt-0b31fd4d-fbb6-4e67-b68a-d8aa55b3610b-v-pit"],
+            "mpanPrefix": 14,
+            "updateMPAN": true,
+            "defaultMPAN": "1404282028399",
+            "noOfEvents": 1000
+        },
+        {
+            "name": "TST4P",
+            "include": true,
+            "includedIfTypes": ["IF-001","IF-002","IF-003","IF-004","IF-005","IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-037","IF-038","IF-039","IF-040","IF-043","IF-044","IF-045","IF-047","IF-050"],
+            "apiKeys": ["f2c921cc-742a-48aa-ad61-34d8cb83a940"],
+            "routeGroups": ["tst4p-pull-regs"],
+            "topics": ["sbt-89b39ee8-1f8a-404c-9d2f-8923ef780ca5-v-pit"],
+            "mpanPrefix": 15,
+            "updateMPAN": true,
+            "defaultMPAN": "1500889517605",
+            "noOfEvents": 1000
+        },
+        {
+            "name": "TST5P",
+            "include": true,
+            "includedIfTypes": ["IF-001","IF-002","IF-003","IF-004","IF-005","IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-037","IF-038","IF-039","IF-040","IF-043","IF-044","IF-045","IF-047","IF-050"],
+            "apiKeys": ["2a74135b-b32a-4675-8808-59023ab34418"],
+            "routeGroups": ["tst5p-pull-regs"],
+            "topics": ["sbt-ab8dbe9b-cd9b-4977-b072-06f3daeaec35-v-pit"],
+            "mpanPrefix": 16,
+            "updateMPAN": true,
+            "defaultMPAN": "1602976300588",
+            "noOfEvents": 1000
+        },
+        {
+            "name": "TST6P",
+            "include": true,
+            "includedIfTypes": ["IF-001","IF-002","IF-003","IF-004","IF-005","IF-007","IF-008","IF-009","IF-013","IF-014","IF-015","IF-016","IF-018","IF-019","IF-020","IF-021","IF-022","IF-023","IF-024","IF-025","IF-026","IF-027","IF-028","IF-031","IF-032","IF-033","IF-034","IF-035","IF-037","IF-038","IF-039","IF-040","IF-043","IF-044","IF-045","IF-047","IF-050"],
+            "apiKeys": ["60155d13-165f-4608-a77e-f216058cb339"],
+            "routeGroups": ["tst6p-pull-regs"],
+            "topics": ["sbt-078bf8b7-cb1a-4593-b25f-d4263946adf4-v-pit"],
+            "mpanPrefix": 17,
+            "updateMPAN": true,
+            "defaultMPAN": "1700098591284",
+            "noOfEvents": 1000
+        },
+        {
+            "name": "ETCLR",
+            "include": true,
+            "includedIfTypes": ["IF-006"],
+            "apiKeys": ["60155d13-165f-4608-a77e-f216058cb339"],
+            "routeGroups": ["tst6p-pull-regs"],
+            "topics": ["sbt-078bf8b7-cb1a-4593-b25f-d4263946adf4-v-pit"],
+            "mpanPrefix": 27,
+            "updateMPAN": true,
+            "defaultMPAN": "1700098591284",
+            "noOfEvents": 1000
+        }
+    ]
+}

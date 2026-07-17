@@ -1,0 +1,17 @@
+D:\Users\cellis01\Downloads\k6\k6.exe run --address=  --summary-mode=full /script/pull.js --env BASEURL_SOAK=https://pita-swimsoak.cloud-services.candc-uk.com/ --env SUBPATH_SOAK_PULL=client/pull --env ENV=PITA --env CLOUDTESTNAME_PULL=PullMulti --env DEBUGGING=false
+
+D:\Users\cellis01\Downloads\k6\k6.exe run --address=  --summary-mode=full /script/process.js --env BASEURL_SOAK=https://pita-swimsoak.cloud-services.candc-uk.com/ --env SUBPATH_SOAK_PROCESS=process/ --env ENV=PITA --env CLOUDTESTNAME_PROCESS=ProcessAverageMulti --env DEBUGGING=false --env REPLAY_IND=false
+
+D:\Users\cellis01\Downloads\k6\k6.exe run --address=  --summary-mode=full /script/submit.js --env BASEURL_SOAK=https://pita-swimsoak.cloud-services.candc-uk.com/ --env SUBPATH_SOAK_SUBMIT=client/submit --env ENV=PITA --env CLOUDTESTNAME_SUBMIT=SubmitAverageMulti --env DEBUGGING=false
+
+D:\Users\cellis01\Downloads\k6\k6.exe run --address=  --summary-mode=full /script/pullstatus.js --env BASEURL_SOAK=https://pita-swimsoak.cloud-services.candc-uk.com/ --env SUBPATH_SOAK_PULLSTATUS=client/status --env ENV=PITA --env CLOUDTESTNAME_PULLSTATUS=PullStatusMulti --env DEBUGGING=false
+
+
+
+
+
+:: Define common environment variables
+set CLOUDTOKEN=43ec33aeef8b70667166cc5a969436cbadecf6be3ddaf1e43f94aa4c8384c2a1
+
+echo Authenticating ECOES API container to Grafana Cloud...
+docker exec -it k6_ecoes_api sh -c "k6 cloud login --token 43ec33aeef8b70667166cc5a969436cbadecf6be3ddaf1e43f94aa4c8384c2a1"
